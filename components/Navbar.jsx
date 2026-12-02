@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import ThemeToggle from "./ThemeToggle";
+import EuClock from "./EuClock";
 
 const links = [
   { title: "Work", path: "#experience" },
@@ -7,8 +8,6 @@ const links = [
   { title: "About", path: "#about" },
   { title: "Contact", path: "#contact" },
 ];
-
-const month = new Date().toLocaleString("en-GB", { month: "long", year: "numeric" });
 
 // Newspaper-style masthead rather than a floating nav bar.
 const Navbar = () => (
@@ -32,7 +31,9 @@ const Navbar = () => (
     <div className="label flex justify-between border-b border-rule py-2">
       <span>Portfolio · Full-stack engineering</span>
       <span className="flex gap-5">
-        <span className="hidden sm:inline">{month} · EU</span>
+        <span className="hidden sm:inline">
+          <EuClock /> · EU
+        </span>
         <ThemeToggle />
       </span>
     </div>
