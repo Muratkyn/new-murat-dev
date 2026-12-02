@@ -1,6 +1,7 @@
 import { Instrument_Serif, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { themeScript } from "@/components/themeScript";
+import MotionProvider from "@/components/MotionProvider";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", adjustFontFallback: false });
 const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans", adjustFontFallback: false });
@@ -27,7 +28,7 @@ export default function RootLayout({ children }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="bg-paper font-sans text-ink antialiased">{children}</body>
+      <body className="bg-paper font-sans text-ink antialiased"><MotionProvider>{children}</MotionProvider></body>
     </html>
   );
 }

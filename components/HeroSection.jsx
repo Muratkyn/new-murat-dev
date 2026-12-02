@@ -5,9 +5,9 @@ import Reveal from "./Reveal";
 const HeroSection = () => (
   <section className="grid gap-10 pt-16 pb-24 md:grid-cols-12 md:pt-24 md:pb-32">
     <Reveal immediate className="md:col-span-8">
-      <p className="label">
+      <p className="label leading-relaxed">
         <span className="mr-2 inline-block h-2 w-2 rounded-full bg-accent align-middle" />
-        Open to new roles · {profile.availability[2]}
+        {profile.availability.join(" · ")}
       </p>
       <h1 className="mt-6 font-serif text-[3.4rem] leading-[0.98] tracking-tight sm:text-7xl lg:text-[6.5rem]">
         {profile.name},
@@ -43,7 +43,7 @@ const HeroSection = () => (
             className="object-cover object-top mix-blend-multiply dark:mix-blend-normal dark:brightness-90"
           />
         </div>
-        <figcaption className="label mt-2">Fig. 1 — {profile.name}, {profile.location.split(",")[0]}</figcaption>
+        <figcaption className="label mt-2">Fig. 1 — {profile.name}, EU</figcaption>
       </figure>
 
       <dl className="mt-8 divide-y divide-rule border-y border-rule">

@@ -6,7 +6,7 @@ const Footer = () => (
     <span>
       © {new Date().getFullYear()} {profile.name}
     </span>
-    <span>Set in Instrument Serif, Instrument Sans &amp; IBM Plex Mono · Built with Next.js</span>
+    <span>Designed &amp; built by {profile.name}</span>
   </footer>
 );
 

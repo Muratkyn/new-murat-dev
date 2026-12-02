@@ -1,10 +1,12 @@
 import SectionIndex from "./SectionIndex";
+import RuleLine from "./RuleLine";
 
 // Numbered section with a hairline rule and a sticky left margin, like a magazine spread.
 // Pass `index` ([{ id, label, meta }]) to show a section table of contents in the margin.
 export const Section = ({ id, number, title, aside, index, children }) => (
-  <section id={id} className="scroll-mt-8 border-t border-ink pt-6 pb-24 md:pb-32">
-    <div className="grid gap-8 md:grid-cols-12">
+  <section id={id} className="scroll-mt-8 pb-24 md:pb-32">
+    <RuleLine />
+    <div className="grid gap-8 pt-6 md:grid-cols-12">
       <header className="md:col-span-3">
         <div className="md:sticky md:top-8">
           <p className="label">№ {number}</p>

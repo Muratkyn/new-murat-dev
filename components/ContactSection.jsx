@@ -1,9 +1,11 @@
 import { profile } from "@/data/profile";
 import Reveal from "./Reveal";
+import RuleLine from "./RuleLine";
 
 const ContactSection = () => (
-  <section id="contact" className="scroll-mt-8 border-t border-ink pt-6 pb-24 md:pb-32">
-    <p className="label">№ 04</p>
+  <section id="contact" className="scroll-mt-8 pb-24 md:pb-32">
+    <RuleLine />
+    <p className="label pt-6">№ 04</p>
     <Reveal>
       <h2 className="mt-6 font-serif text-6xl leading-[0.95] tracking-tight md:text-8xl lg:text-9xl">
         Let&apos;s talk<span className="text-accent">.</span>

@@ -31,9 +31,8 @@ const Navbar = () => (
     </div>
     <div className="label flex justify-between border-b border-rule py-2">
       <span>Portfolio · Full-stack engineering</span>
-      <span className="hidden sm:inline">{profile.location}</span>
       <span className="flex gap-5">
-        <span className="hidden sm:inline">{month}</span>
+        <span className="hidden sm:inline">{month} · EU</span>
         <ThemeToggle />
       </span>
     </div>

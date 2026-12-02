@@ -12,7 +12,7 @@ export const profile = {
   summary:
     "Three years shipping B2B SaaS web applications. I focus on performance-critical editor UIs, scalable APIs and end-to-end cloud deployment, and I enjoy turning AI capabilities into features people actually use.",
   availability: [
-    "EU Long-Term Resident · no visa sponsorship needed",
+    "EU Long-Term Resident · no visa required",
     "Open to relocation",
     "1 month notice",
   ],
