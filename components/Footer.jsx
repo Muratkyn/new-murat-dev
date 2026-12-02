@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 const Footer = () => (
   <footer className="label flex flex-col gap-2 border-t border-ink py-6 sm:flex-row sm:justify-between">
     <span>
-      © {new Date().getFullYear()} {profile.name}
+      © 2023–{new Date().getFullYear()} {profile.name}
     </span>
     <span>Designed &amp; built by {profile.name}</span>
   </footer>
