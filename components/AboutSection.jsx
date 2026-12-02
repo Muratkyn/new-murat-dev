@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 // About + skills + education combined into one "reference" spread.
 const AboutSection = () => (
-  <Section id="about" number="03" title="About" aside={`Currently looking for ${profile.lookingFor.charAt(0).toLowerCase()}${profile.lookingFor.slice(1)}`}>
+  <Section id="about" number="03" title="About" aside={`Currently looking for ${profile.lookingFor}`}>
     <Reveal>
       <dl className="grid gap-x-10 sm:grid-cols-2">
         {skills.map((g) => (

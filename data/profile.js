@@ -16,7 +16,7 @@ export const profile = {
     "Open to relocation",
     "1 month notice",
   ],
-  lookingFor: "Full-Stack or Frontend roles in product-driven engineering teams.",
+  lookingFor: "full-stack or frontend roles in product-driven engineering teams.",
 };
 
 export const stats = [
