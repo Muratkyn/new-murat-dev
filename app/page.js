@@ -1,24 +1,23 @@
-import HeroSection from '@/components/HeroSection'
-import Navbar from '@/components/Navbar'
-import AboutSection from '@/components/AboutSection'
-import ProjectSection from '@/components/ProjectSection'
-import EmailSection from '@/components/EmailSection'
-import Footer from '@/components/Footer'
-
-
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import ProjectSection from "@/components/ProjectSection";
+import AboutSection from "@/components/AboutSection";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#121212] scroll-smooth">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <Navbar />
-      <div className="container mt-24 mx-auto px-12 py-4">
-      <HeroSection />
-      <AboutSection />
-      <ProjectSection />
-      <EmailSection />
+      <main>
+        <HeroSection />
+        <ExperienceSection />
+        <ProjectSection />
+        <AboutSection />
+        <ContactSection />
+      </main>
       <Footer />
-      </div>
-
-    </main>
-  )
+    </div>
+  );
 }

@@ -1,128 +1,74 @@
-"use client";
-import React, { useState, useRef } from "react";
-import ProjectCard from "./ProjectCard";
-import ProjectTag from "./ProjectTag";
-import {motion, useInView} from 'framer-motion'
+import Image from "next/image";
+import { featuredProject as p, earlierProjects } from "@/data/profile";
+import { Section, StackLine } from "./ui";
+import Reveal from "./Reveal";
 
-const projectsData = [
-  {
-    id: 1,
-    title: "Food App",
-    description: "Food delivery App Nextjs + React + Typescript",
-    image: "/images/projects/1.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/Muratkyn/food-app",
-    previewUrl: "/",
-  },
-  {
-    id: 2,
-    title: "Travel Web App",
-    description: "Travel Web App with Reactjs",
-    image: "/images/projects/2.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/Muratkyn/Holydays-Portfolio-Project",
-    previewUrl: "/",
-  },
-  {
-    id: 3,
-    title: "MK Shop Web App",
-    description: "Shopping App with Reactjs",
-    image: "/images/projects/3.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/Muratkyn/MK-Shop-Portfolio-Project",
-    previewUrl: "/",
-  },
-  {
-    id: 4,
-    title: "Task-it App",
-    description: "Task App with React + Typescript",
-    image: "/images/projects/4.png",
-    tag: ["All", "Mobile"],
-    gitUrl: "https://github.com/Muratkyn/Task-it-Portfolio-Project",
-    previewUrl: "/",
-  },
-  {
-    id: 5,
-    title: "Podmic Project",
-    description: "Podcasting App with Bootstrap",
-    image: "/images/projects/5.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/Muratkyn/Podmic-project",
-    previewUrl: "/",
-  },
-  {
-    id: 6,
-    title: "React Portfolio Website",
-    description: "Portfolio Website with Nextjs + Reactjs",
-    image: "/images/projects/6.png",
-    tag: ["All", "Web"],
-    gitUrl: "https://github.com/Muratkyn/portfolio-website",
-    previewUrl: "/",
-  }
-];
+const ProjectSection = () => (
+  <Section id="projects" number="02" title="Projects" aside="A current product, and the archive of what I built while learning.">
+    {/* Feature story */}
+    <Reveal>
+      <article>
+        <p className="label text-accent">Feature · {p.year}</p>
+        <h3 className="mt-3 font-serif text-5xl leading-none md:text-7xl">
+          {p.name}, <em>{p.tagline}</em>
+        </h3>
+        <p className="mt-4 text-muted">{p.role}</p>
 
-const ProjectsSection = () => {
-  const [tag, setTag] = useState("All");
-  const ref = useRef(null)
-  const isInView = useInView(ref, { once:true })
+        <div className="mt-8 gap-10 leading-relaxed md:columns-2">
+          <p className="first-letter:float-left first-letter:mr-2 first-letter:font-serif first-letter:text-6xl first-letter:leading-[0.85] first-letter:text-accent">
+            {p.description}
+          </p>
+          {p.highlights.map((h) => (
+            <p key={h} className="mt-4 break-inside-avoid">
+              {h}
+            </p>
+          ))}
+        </div>
 
-  const handleTagChange = (newTag) => {
-    setTag(newTag);
-  };
+        <div className="mt-8 border-t border-rule pt-4">
+          <StackLine items={p.stack} />
+        </div>
+      </article>
+    </Reveal>
 
-  const filteredProjects = projectsData.filter((project) =>
-    project.tag.includes(tag)
-  );
-
-  const cardVariants = {
-    initial: { y:50, opacity: 0},
-    animate: { y:0, opacity:1}
-  }
-  return (
-    <section ref={ref} id="projects">
-      <h2 className="text-center text-4xl font-bold text-white mt-4 mb-8 md:mb-8 tracking-wider">
-        My Projects
-      </h2>
-      <div className="text-white flex flex-row justify-center items-center gap-2 py-6">
-        <ProjectTag
-          onClick={handleTagChange}
-          name="All"
-          isSelected={tag === "All"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="Web"
-          isSelected={tag === "Web"}
-        />
-        <ProjectTag
-          onClick={handleTagChange}
-          name="API"
-          isSelected={tag === "API"}
-        />
-      </div>
-      <ul className="grid md:grid-cols-2 gap-8  md:gap-12 lg:gap-8 lg:grid-cols-3 md:contain">
-        {filteredProjects.map((project, index ) => (
-          <motion.li 
-          key={index}
-          variants={cardVariants} 
-          initial="initial" 
-          animate={isInView ? "animate" : "initial"}
-          transition={{duration: 0.5, delay: index * 0.5}}
-          >
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              imgUrl={project.image}
-              gitUrl={project.gitUrl}
-              previewUrl={project.previewUrl}
-            />
-          </motion.li>
+    {/* Archive */}
+    <div className="mt-20">
+      <p className="label border-b border-ink pb-2">Archive</p>
+      <ul>
+        {earlierProjects.map((proj, i) => (
+          <li key={proj.title} className="border-b border-rule">
+            <a
+              href={proj.gitUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group grid grid-cols-[2rem_1fr_auto] items-center gap-4 py-4 sm:grid-cols-[2rem_6rem_1fr_auto]"
+            >
+              <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
+              <span className="relative hidden aspect-[16/10] overflow-hidden border border-rule sm:block">
+                <Image
+                  src={proj.image}
+                  alt=""
+                  fill
+                  sizes="96px"
+                  className="object-cover grayscale transition duration-500 group-hover:grayscale-0"
+                />
+              </span>
+              <span>
+                <span className="font-serif text-2xl transition-colors group-hover:text-accent">{proj.title}</span>
+                <span className="ml-3 text-sm text-muted">{proj.description}</span>
+                <span className="mt-1 block">
+                  <StackLine items={proj.stack} />
+                </span>
+              </span>
+              <span className="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent">
+                ↗
+              </span>
+            </a>
+          </li>
         ))}
       </ul>
-      
-    </section>
-  );
-};
+    </div>
+  </Section>
+);
 
-export default ProjectsSection;
+export default ProjectSection;

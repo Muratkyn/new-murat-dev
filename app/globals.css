@@ -2,26 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colours as RGB channels so Tailwind opacity modifiers keep working. */
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --paper: 244 239 230; /* #f4efe6 warm paper */
+  --ink: 28 26 23;      /* #1c1a17 */
+  --muted: 111 104 93;  /* #6f685d */
+  --rule: 216 207 191;  /* #d8cfbf */
+  --accent: 180 68 31;  /* #b4441f rust */
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.dark {
+  --paper: 22 20 17;    /* #161411 warm near-black, like ink-stained paper */
+  --ink: 236 230 218;   /* #ece6da */
+  --muted: 160 151 136; /* #a09788 */
+  --rule: 58 53 45;     /* #3a352d */
+  --accent: 228 124 84; /* #e47c54 lighter rust for contrast on dark */
+  color-scheme: dark;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--paper));
+}
+
+/* Underline that draws in on hover, for editorial links */
+@layer components {
+  .ink-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease;
+  }
+  .ink-link:hover {
+    background-size: 100% 1px;
+  }
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.14em] text-muted;
+  }
 }
