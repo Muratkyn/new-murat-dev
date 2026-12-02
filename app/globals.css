@@ -4,11 +4,11 @@
 
 /* Theme colours as RGB channels so Tailwind opacity modifiers keep working. */
 :root {
-  --paper: 244 239 230; /* #f4efe6 warm paper */
-  --ink: 28 26 23;      /* #1c1a17 */
-  --muted: 111 104 93;  /* #6f685d */
-  --rule: 216 207 191;  /* #d8cfbf */
-  --accent: 180 68 31;  /* #b4441f rust */
+  --paper: 220 212 197; /* #dcd4c5 newsprint parchment, low glare */
+  --ink: 36 33 28;      /* #24211c softened black */
+  --muted: 88 81 70;    /* #585146 */
+  --rule: 196 186 168;  /* #c4baa8 */
+  --accent: 150 55 24;  /* #963718 deep rust */
   color-scheme: light;
 }
 

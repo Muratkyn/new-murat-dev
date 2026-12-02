@@ -115,44 +115,6 @@ export const featuredProject = {
   stack: ["TypeScript", "Next.js", "Bun + Hono", "Python (FastAPI)", "PostgreSQL + pgvector", "OpenAI", "Vercel"],
 };
 
-export const earlierProjects = [
-  {
-    title: "Food App",
-    description: "Food delivery app",
-    stack: ["Next.js", "React", "TypeScript"],
-    image: "/images/projects/1.png",
-    gitUrl: "https://github.com/Muratkyn/food-app",
-  },
-  {
-    title: "Travel Web App",
-    description: "Travel booking interface",
-    stack: ["React"],
-    image: "/images/projects/2.png",
-    gitUrl: "https://github.com/Muratkyn/Holydays-Portfolio-Project",
-  },
-  {
-    title: "MK Shop",
-    description: "E-commerce shopping app",
-    stack: ["React"],
-    image: "/images/projects/3.png",
-    gitUrl: "https://github.com/Muratkyn/MK-Shop-Portfolio-Project",
-  },
-  {
-    title: "Task-it",
-    description: "Task management app",
-    stack: ["React", "TypeScript"],
-    image: "/images/projects/4.png",
-    gitUrl: "https://github.com/Muratkyn/Task-it-Portfolio-Project",
-  },
-  {
-    title: "Podmic",
-    description: "Podcasting landing page",
-    stack: ["Bootstrap"],
-    image: "/images/projects/5.png",
-    gitUrl: "https://github.com/Muratkyn/Podmic-project",
-  },
-];
-
 export const skills = [
   {
     group: "Frontend",
