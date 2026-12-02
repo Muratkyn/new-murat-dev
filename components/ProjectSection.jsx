@@ -4,10 +4,19 @@ import { Section, StackLine } from "./ui";
 import Reveal from "./Reveal";
 
 const ProjectSection = () => (
-  <Section id="projects" number="02" title="Projects" aside="A current product, and the archive of what I built while learning.">
+  <Section
+    id="projects"
+    number="02"
+    title="Projects"
+    aside="A current product, and the archive of what I built while learning."
+    index={[
+      { id: "project-tyana", label: p.name, meta: p.year },
+      { id: "project-archive", label: "Archive", meta: `${earlierProjects.length} projects` },
+    ]}
+  >
     {/* Feature story */}
     <Reveal>
-      <article>
+      <article id="project-tyana" className="scroll-mt-8">
         <p className="label text-accent">Feature · {p.year}</p>
         <h3 className="mt-3 font-serif text-5xl leading-none md:text-7xl">
           {p.name}, <em>{p.tagline}</em>
@@ -32,7 +41,7 @@ const ProjectSection = () => (
     </Reveal>
 
     {/* Archive */}
-    <div className="mt-20">
+    <div id="project-archive" className="mt-20 scroll-mt-8">
       <p className="label border-b border-ink pb-2">Archive</p>
       <ul>
         {earlierProjects.map((proj, i) => (
